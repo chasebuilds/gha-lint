@@ -1,0 +1,15 @@
+# Synthetic composite action with planted problems.
+name: Release notes
+description: Collects release notes for a pull request
+inputs:
+  channel:
+    description: Chat channel
+    required: false
+runs:
+  using: composite
+  steps:
+    - uses: fabrikam-labs/notes-collector@v1
+    - shell: bash
+      run: |
+        echo "Notes for ${{ github.event.pull_request.body }}"
+        echo "::set-env name=CHANNEL::${{ inputs.channel }}"

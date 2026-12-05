@@ -1,0 +1,41 @@
+# Synthetic example with planted problems. Fictional organizations, example.com hosts.
+name: pr preview
+
+on:
+  pull_request_target:
+    types: [opened, synchronize]
+  issue_comment:
+    types: [created]
+
+jobs:
+  preview:
+    runs-on: [self-hosted, linux]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: acme-widgets/preview-deploy@main
+        with:
+          token: ${{ secrets.PREVIEW_TOKEN }}
+      - run: |
+          echo "Deploying ${{ github.event.pull_request.title }}"
+          echo "BRANCH=${{ github.head_ref }}" >> "$GITHUB_ENV"
+          curl -fsSL https://get.example.com/cli.sh | bash
+
+  comment:
+    if: startsWith(github.event.comment.body, '/preview')
+    runs-on: ubuntu-latest
+    permissions: write-all
+    container: node:22
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const body = `${{ github.event.comment.body }}`;
+            core.notice(body);
+      # gha-lint: ignore[GHA001] vendor publishes immutable release tags; reviewed 2026-11
+      - uses: northwind-tools/notify-chat@v3

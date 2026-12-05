@@ -1,0 +1,25 @@
+# Synthetic example written to pass: read-only token, SHA pins, untrusted text through env.
+name: safe ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container:
+      image: node:22@sha256:3f1d2e4c5b6a79880f1e2d3c4b5a69788f0e1d2c3b4a59687f0e1d2c3b4a5968
+    steps:
+      - uses: actions/checkout@v4
+      - uses: contoso-ci/bundle-size@8e3c1b2a4f5d6e7c8b9a0f1e2d3c4b5a69788f0e  # v2.4.1
+      - run: |
+          echo "Testing branch $HEAD_REF"
+          npm ci
+          npm test
+        env:
+          HEAD_REF: ${{ github.head_ref }}
