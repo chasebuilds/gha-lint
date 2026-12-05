@@ -192,3 +192,8 @@ pytest -q
 ```
 
 MIT license, copyright chasebuilds.
+
+## Related projects
+
+- [osv-lockcheck](https://github.com/chasebuilds/osv-lockcheck): lockfile vulnerability checker
+- [sbom-diff](https://github.com/chasebuilds/sbom-diff): SBOM comparison between releases
