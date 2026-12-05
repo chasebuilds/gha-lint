@@ -197,3 +197,4 @@ MIT license, copyright chasebuilds.
 
 - [osv-lockcheck](https://github.com/chasebuilds/osv-lockcheck): lockfile vulnerability checker
 - [sbom-diff](https://github.com/chasebuilds/sbom-diff): SBOM comparison between releases
+- [dockerfile-lint](https://github.com/chasebuilds/dockerfile-lint): offline Dockerfile and .dockerignore security linter
